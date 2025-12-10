@@ -1,0 +1,350 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #465564;
+  color: white;
+}
+
+/* Общий контейнер */
+.hero-wrapper {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* HEADER */
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 40px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 36px;
+  font-weight: 900;
+  color: #39a935;
+  letter-spacing: 1px;
+}
+
+/* Десктопное меню */
+.nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.nav-desktop a {
+  color: white;
+  text-decoration: none;
+  opacity: 0.9;
+  transition: color 0.3s;
+}
+
+.nav-desktop a:hover {
+  color: #39a935;
+}
+
+.cart-icon {
+  position: relative;
+}
+
+.cart-icon::after {
+  content: "4";
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  background: #39a935;
+  color: white;
+  font-size: 12px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.contact-btn {
+  background: #39a935;
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-btn:hover {
+  background: #2e8b27;
+  transform: translateY(-2px);
+}
+
+/* Мобильная кнопка меню — гамбургер */
+.mobile-menu-btn {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.mobile-menu-btn span {
+  width: 30px;
+  height: 3px;
+  background: white;
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
+/* Основной блок */
+.hero-container {
+  display: flex;
+  height: 100vh;
+}
+
+/* Левая панель */
+.left-panel {
+  width: 50%;
+  background: #465564;
+  padding: 0 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 30px;
+  z-index: 2;
+}
+
+.we-are {
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  opacity: 0.9;
+}
+
+.line {
+  width: 60px;
+  height: 2px;
+  background: white;
+  display: block;
+}
+
+.title {
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.green {
+  color: #39a935;
+}
+
+.desc {
+  font-size: 17px;
+  line-height: 1.7;
+  opacity: 0.9;
+  max-width: 80%;
+}
+
+.green-btn {
+  background: #39a935;
+  color: white;
+  border: none;
+  padding: 16px 40px;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  box-shadow: 0 10px 30px rgba(57, 169, 53, 0.4);
+  transition: 0.3s;
+}
+
+.green-btn:hover {
+  background: #2e8b27;
+  transform: translateY(-4px);
+}
+
+/* Правая панель — фото */
+.right-panel {
+  width: 50%;
+  background-image: url('./assets/aa9bffefb9453071580c827fa45ded8f43ed280d.jpg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.slider-arrows {
+  position: absolute;
+  bottom: 50px;
+  right: 50px;
+  display: flex;
+  gap: 20px;
+}
+
+.slider-arrows button {
+  width: 60px;
+  height: 60px;
+  background: white;
+  color: #111;
+  border: none;
+  border-radius: 16px;
+  font-size: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  transition: 0.3s;
+}
+
+.slider-arrows button:hover {
+  background: #39a935;
+  color: white;
+  transform: scale(1.1);
+}
+
+/* ================= МОБИЛЬНАЯ ВЕРСИЯ ================= */
+@media (max-width: 1024px) {
+  .nav-desktop {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .hero-container {
+    flex-direction: column;
+  }
+
+  .left-panel {
+    width: 100%;
+    padding: 140px 30px 70px;
+    text-align: center;
+    gap: 24px;
+  }
+
+  .we-are {
+    justify-content: center;
+    font-size: 16px;
+    letter-spacing: 5px;
+  }
+
+  .line {
+    width: 50px;
+  }
+
+  .title {
+    font-size: 48px;
+  }
+
+  .desc {
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  .green-btn {
+    align-self: center;
+  }
+
+  .right-panel {
+    width: 100%;
+    height: 55vh;
+    order: -1; /* фото сверху */
+  }
+
+  .slider-arrows {
+    bottom: 30px;
+    right: 30px;
+  }
+
+  .slider-arrows button {
+    width: 50px;
+    height: 50px;
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 42px;
+  }
+
+  .header {
+    padding: 30px 5%;
+  }
+
+  .logo {
+    font-size: 30px;
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.nav a,
+.nav .contact-btn {
+  color: white;
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.nav a:hover { color: #39a935; }
+
+.contact-btn {
+  background: #39a935;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 30px;
+  height: 3px;
+  background: white;
+  border-radius: 3px;
+}
+
+@media (max-width: 1024px) {
+  .nav > a,
+  .nav .cart,
+  .nav .contact-btn {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
